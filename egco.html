@@ -313,7 +313,7 @@ td.muted{color:var(--ink-soft)}
 </main>
 
 <script>
-const PEND = [{"c": "TODOS", "sem": "TODOS", "a": "Aula Empresa Comunicación Nacional", "n": 4}];
+const PEND = [];
 const PEND_C=/*PEND_C*/false;
 function renderPend(){const el=document.getElementById('pend');if(!PEND.length){el.innerHTML='';return}
   const g={};PEND.forEach(p=>{(g[p.sem]??=[]).push(p)});
