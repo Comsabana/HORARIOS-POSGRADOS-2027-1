@@ -167,7 +167,7 @@ function card(r){const {el,s,c}=r,cls=s==='ok'?'ok':s==='bad'?'bad':'na',sel=st.
    :`<span class="badge b-na">${{'na-elig':'No disponible para tu programa','na-sin':'Sin horario publicado','na-fuera':'Fuera del periodo 2027-1','na-equiv':'Equivalente a una asignatura de tu plan','na-base':'Sin horario obligatorio para comparar'}[s]}</span>`;
   const list=c.slice(0,14).map(k=>`<li>${fd(k.f)}: electiva ${k.x.hi}–${k.x.he} choca con ${esc(k.y.n)} (${k.y.src}) ${fm(k.y.s)}–${fm(k.y.e)}</li>`).join('')+(c.length>14?`<li>y ${c.length-14} más</li>`:'');
   const dtl=`<details data-id="${el.id}" ${st.open.has(el.id)?'open':''}><summary>Ver detalle</summary>${el.desc?`<p>${esc(el.desc)}</p>`:''}
-   ${el.ids?`<p><b>Id del curso:</b> ${esc(el.ids.curso)}. ${(c=>` <b>Número de clase:</b> ${c?esc(c):'PENDIENTE'}.`)((['EGCO','ECGFM'].includes(st.prog)?el.ids.esp:el.ids.mae)||el.ids.clase)}</p>`:''}
+   ${(i=>{const v=x=>x?esc(x):'PENDIENTE';return `<p><b>Id del curso:</b> ${v(i.curso)}. <b>Número de clase Especialización:</b> ${v(i.esp)}. <b>Número de clase Maestría:</b> ${v(i.mae)}.</p>`})(el.ids||{})}
    ${el.ses.length?`<p><b>Sesiones:</b> ${el.ses.map(x=>`${fd(x.f)} ${x.hi}–${x.he}${x.mod==='Presencial'?' (presencial)':''}`).join('; ')}.</p>`:''}
    ${el.dud?`<p class="note">Una fecha del Excel (${el.dud} sesión) está en 2026 y parece un error de digitación; no se usó en la verificación.</p>`:''}
    ${c.length?`<p><b>Cruces:</b></p><ul>${list}</ul>`:''}</details>`;
